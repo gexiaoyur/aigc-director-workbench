@@ -1,0 +1,4 @@
+{
+  "schema_version": "shot-time-setting.v1",
+  "values": ["日内", "日外", "夜内", "夜外"]
+}

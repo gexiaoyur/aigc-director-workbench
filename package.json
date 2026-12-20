@@ -1,0 +1,11 @@
+{
+  "name": "aigc-director-workbench",
+  "private": true,
+  "type": "module",
+  "description": "Local storyboard preflight and production workflow modules",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test frontend/tests/*.test.mjs"
+  },
+  "engines": {"node": ">=22.12"}
+}

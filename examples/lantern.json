@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "title": "灯亮之前",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "location": "码头",
+      "time": "夜外",
+      "characters": "守灯人",
+      "space": "木桥左侧是灯塔，右侧是水面。",
+      "lighting": "蓝灰色天光和一盏暖色手灯。",
+      "shots": [
+        {
+          "shot_no": 1,
+          "characters": "守灯人提灯走上木桥。",
+          "shot_size": "全景",
+          "camera": "桥头低机位／固定机位",
+          "action": "守灯人停步，抬起手灯。",
+          "dialogue": "守灯人〔画内，跨镜〕：等风停了，",
+          "sound": "风声渐弱。",
+          "subtitle": "无"
+        },
+        {
+          "shot_no": 2,
+          "characters": "守灯人的手。",
+          "shot_size": "特写",
+          "camera": "手灯侧面／缓推",
+          "action": "火芯重新燃起，映亮水面。",
+          "dialogue": "守灯人〔画外，接镜头01〕：我们就出发。",
+          "sound": "灯罩合上的轻响。",
+          "subtitle": "无"
+        }
+      ]
+    }
+  ]
+}

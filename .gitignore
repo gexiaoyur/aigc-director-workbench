@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.sqlite*
+*.db*
+*.log
+node_modules/
+private/
+out/
+*.mp4
+*.png
+*.jpg
+*.wav
+*.zip
+.DS_Store
