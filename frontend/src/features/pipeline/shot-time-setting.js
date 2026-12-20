@@ -1,4 +1,4 @@
-import contract from "../../../../contracts/shot-time-setting.v1.json" with { type: "json" };
+import contract from "../../../../aigc_director/domain/shot-time-setting.v1.json" with { type: "json" };
 
 export const SHOT_TIME_OPTIONS = Object.freeze([...contract.values]);
 

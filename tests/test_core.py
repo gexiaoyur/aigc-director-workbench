@@ -1,11 +1,10 @@
-import json
 from pathlib import Path
 import unittest
 
-from backend.app.domain import assets, image_derivations, shot, stage_gate
-from backend.app.services.finished_script_import_service import FinishedImportError
-from backend.app.services.storyboard_visual_contract import encode_finished_visual_request
-from backend.app.services.finished_character_prompt_context import decode_finished_character_context
+from aigc_director.domain import assets, image_derivations, shot, stage_gate
+from aigc_director.services.finished_script_import_service import FinishedImportError
+from aigc_director.services.storyboard_visual_contract import encode_finished_visual_request
+from aigc_director.services.finished_character_prompt_context import decode_finished_character_context
 from workbench import inspect_board, report
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"

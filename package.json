@@ -1,5 +1,6 @@
 {
   "name": "aigc-director-workbench",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Local storyboard preflight and production workflow modules",

@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 TIME_SETTINGS = tuple(json.loads(
-    (Path(__file__).resolve().parents[3] / "contracts/shot-time-setting.v1.json").read_text(encoding="utf-8")
+    Path(__file__).with_name("shot-time-setting.v1.json").read_text(encoding="utf-8")
 )["values"])
 SHOT_SIZES = ("大远景", "远景", "全景", "中景", "中近景", "近景", "特写", "大特写")
 CAMERA_ANGLES = ("平视", "高机位俯拍", "低机位仰拍", "顶视", "倾斜机位", "主观视角")

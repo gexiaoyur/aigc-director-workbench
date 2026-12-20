@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigc-director-workbench"
+dynamic = ["version"]
+description = "Offline preflight and continuity checks for Chinese storyboards"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "gexiaoyur" }]
+keywords = ["storyboard", "screenplay", "offline", "preproduction"]
+dependencies = []
+
+[project.optional-dependencies]
+models = ["pydantic>=2.7,<3"]
+
+[project.scripts]
+aigc-director = "aigc_director.cli:main"
+
+[project.urls]
+Repository = "https://github.com/gexiaoyur/aigc-director-workbench"
+Issues = "https://github.com/gexiaoyur/aigc-director-workbench/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "aigc_director.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["aigc_director", "aigc_director.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"aigc_director.domain" = ["shot-time-setting.v1.json"]
+"aigc_director" = ["demo.txt"]

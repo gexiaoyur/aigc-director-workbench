@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Lossless, local import of a director-confirmed screenplay/storyboard pair.
+"""Local structural preview of a screenplay/storyboard pair.
 
 No model calls belong in this service. Creative shot boundaries and source
 wording are immutable import evidence; production values that were not supplied
@@ -13,7 +13,7 @@ import re
 from typing import Any
 
 SCHEMA_VERSION = 1
-SOURCE_KIND = "externally_confirmed_finished_script"
+SOURCE_KIND = "local_storyboard_preview"
 SHOT_FIELDS = {
     "出镜人物及状态": "characters", "景别": "shot_size",
     "机位与运镜": "camera", "画面与动作": "action", "台词": "dialogue",
@@ -79,7 +79,7 @@ def _issue(message: str, *, code: str, severity: str = "warning", **location: An
 
 
 def _text(value: Any, field: str) -> str:
-    if not isinstance(value, str):
+    if not isinstance(value, str) or any(0xD800 <= ord(ch) <= 0xDFFF for ch in value):
         raise FinishedImportError(f"JSON {field} 必须是字符串；不得传入数据库 ID 或对象")
     return value
 
@@ -101,7 +101,7 @@ def _parse_json(text: str) -> tuple[list[dict[str, Any]], str, list[dict[str, An
         raise FinishedImportError(f"成品分镜 JSON 无法读取：第{error.lineno}行") from error
     if not isinstance(data, dict) or set(data) - {"schema_version", "title", "scenes"}:
         raise FinishedImportError("分镜 JSON 只接受 schema_version、title、scenes；归属 ID 由后台分配")
-    if data.get("schema_version", 1) != 1 or isinstance(data.get("schema_version"), bool):
+    if type(data.get("schema_version", 1)) is not int or data.get("schema_version", 1) != 1:
         raise FinishedImportError("成品分镜 JSON schema_version 必须为 1")
     source = data.get("scenes")
     if not isinstance(source, list) or not source:
@@ -141,7 +141,8 @@ def _parse_text(text: str) -> tuple[list[dict[str, Any]], str, list[dict[str, An
     current_scene: dict[str, Any] | None = None
     current_shot: dict[str, Any] | None = None
     last_field = ""
-    lines = text.replace("\r\n", "\n").replace("\r", "\n").splitlines()
+    text = text.removeprefix("\ufeff")
+    lines = text.splitlines()
     for index, line in enumerate(lines):
         stripped = line.strip()
         scene_match = _SCENE.match(line)
@@ -220,14 +221,16 @@ def _speech(raw: str, shot_no: int) -> tuple[list[dict[str, Any]], list[dict[str
             previous_end = quoted_match.end()
         if not quoted:
             texts = [rest.strip()]
-        if not texts or not all(texts):
+        if not texts or not all(text.strip() for text in texts):
             issues.append(_issue("台词正文为空", code="empty_dialogue", severity="error", shot_no=shot_no))
             continue
-        reference = re.search(r"接镜头\s*(\d+)", delivery)
+        reference = re.search(rf"接镜头\s*([{_NUMBERS}]+)", delivery)
+        if "接镜头" in delivery and not reference:
+            issues.append(_issue("接镜头缺少有效镜号", code="invalid_continuation", severity="error", shot_no=shot_no))
         for ordinal, spoken in enumerate(texts):
             speeches.append({
                 "speaker": speaker, "text": spoken, "delivery": delivery,
-                "segment": ordinal + 1, "continuation_from_no": int(reference.group(1)) if reference else None,
+                "segment": ordinal + 1, "continuation_from_no": _number(reference.group(1)) if reference else None,
                 "cross_shot": "跨镜" in delivery or bool(reference),
                 "on_screen": False if "画外" in delivery else (True if "画内" in delivery else None),
                 "source_notes": source_notes, "raw": line,

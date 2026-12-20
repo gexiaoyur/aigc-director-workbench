@@ -11,6 +11,17 @@ out/
 *.mp4
 *.png
 *.jpg
+!docs/lantern-report.jpg
 *.wav
 *.zip
 .DS_Store
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.html
+*.csv
+*.jsonl
+.idea/
+.vscode/
